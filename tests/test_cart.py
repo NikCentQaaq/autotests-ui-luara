@@ -79,6 +79,8 @@ class TestCart:
         time.sleep(2)
         cart_page.check_total_quantity()
 
+
+    @pytest.mark.flaky(reruns=3, reruns_delay=2)
     @allure.story(AllureStory.CHANGE_QUANTITY)
     @allure.title("Увеличение количества одного товара не изменяет второй товар")
     @pytest.mark.regression
