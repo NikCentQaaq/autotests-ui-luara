@@ -88,12 +88,13 @@ class ProductPage(BasePage):
 
     @allure.step("Добавление товара в корзину")
     def add_to_cart(self):
-
-        if self.size.split.get_locator().is_visible(timeout=1000):
-            self.size.split.check_visible()
+        old_count = self.header.get_num_cart()
 
         self.click_add_button()
-        self.check_popup_success_add()
+
+        expect(
+            self.header.middle_header.num_cart.get_locator()
+        ).to_have_text(str(old_count + 1), timeout=10000)
 
 
 

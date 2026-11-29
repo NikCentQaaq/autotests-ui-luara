@@ -70,19 +70,22 @@ class SizeProductComponent(BaseComponent):
         # Несколько размеров, ни один не выбран
         self.select_random_size() """
 
+    @allure.step("Выбор размера")
+    def select_size(self, size):
 
+        expect(size).to_be_visible()
 
-    @allure.step("Выбор размера при необходимости")
-    def select_size_if_needed(self):
-        count = self.size.count()
+        selected_size = size.inner_text().strip()
 
-        if count == 0:
-             return
+        size.click()
 
-        if count == 1:
-             return
+        expect(size).to_have_class(
+            re.compile(r"\bactive\b"),
+            timeout=5000
+        )
 
-        self.select_random_size()
+        expect(self.active_size).to_have_count(1)
+        expect(self.active_size).to_have_text(selected_size)
 
 
 

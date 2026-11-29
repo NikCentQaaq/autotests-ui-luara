@@ -30,6 +30,7 @@ class AllureStory(StrEnum):
 
     CHANGE_QUANTITY = "Изменение количества"
     CART_PRICE = "Цена корзины"
+    CART_REFRESH = "Перезагрузка страницы корзины"
 
     OPEN_CATEGORY = "Открытие категории"
     SORT = "Сортировка каталога"

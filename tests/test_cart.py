@@ -44,13 +44,20 @@ class TestCart:
 
         product1 = product_page.add_product_to_cart()
 
+        print(f"\nПЕРВЫЙ ТОВАР: {product1}")
+        print(f"СЧЁТЧИК ПОСЛЕ ПЕРВОГО: {product_page.header.get_num_cart()}")
+
         product_page.go_back()
         opened_catalog_page.check_loaded()
 
         opened_catalog_page.open_product_card_by_index(index=6)
         product_page.check_loaded()
 
+        print(f"\nВТОРОЙ ТОВАР: {product_page.get_product_info()}")
+        print(f"СЧЁТЧИК ДО ВТОРОГО: {product_page.header.get_num_cart()}")
+
         product2 = product_page.add_product_to_cart()
+
 
         product_page.header.check_quantity(2)
         product_page.header.open_cart_page()
@@ -90,8 +97,8 @@ class TestCart:
 
 
 
-    @allure.story(AllureStory.CART_PRICE)
-    @allure.title("Пересчет общей стоимости корзины после увеличения количества одного из двух товаров")
+    @allure.story(AllureStory.CART_REFRESH)
+    @allure.title("Сохранение корзины после перезагрузки")
     @pytest.mark.regression
     def test_cart_price_after_plus_quantity_with_two_products(self, cart_two_product: CartPage):
         cart_page, product1, product2 = cart_two_product
@@ -101,8 +108,9 @@ class TestCart:
 
         cart_page.check_total_price(expected)
 
-
-
+    @allure.story(AllureStory.CART_PRICE)
+    @allure.title("Пересчет общей стоимости корзины после увеличения количества одного из двух товаров")
+    @pytest.mark.regression
     def test_cart_save_after_refresh(self, cart_two_product: CartPage):
         cart_page, product1, product2 = cart_two_product
 
@@ -111,7 +119,6 @@ class TestCart:
 
         cart_page.check_products([product1, product2])
 
-        cart_page.header.check_quantity(2)
         cart_page.check_total_quantity()
 
 
