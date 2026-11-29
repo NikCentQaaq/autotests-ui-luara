@@ -124,3 +124,7 @@ def cart_two_product(opened_product: ProductPage, opened_catalog_page: CatalogPa
 
 
 
+
+
+
+

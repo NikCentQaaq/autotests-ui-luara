@@ -82,7 +82,7 @@ class ProductPage(BasePage):
         self.add_button.click()
 
     def check_num_cart_into_header(self, expected_num: int):
-        self.header.check_quantity(expected_num)
+        self.header.check_quantity_cart(expected_num)
 
 
 
@@ -163,6 +163,7 @@ class ProductPage(BasePage):
     @allure.step('Возвращение назад на страницу каталога')
     def back_to_catalog_page(self):
         self.go_back()
+
 
 
 

@@ -52,3 +52,24 @@ def personal_page(page: Page) -> PersonalPage:
 
 
 
+@pytest.fixture
+def main_apage(authorized_page: Page) -> MainPage:
+    return MainPage(page=authorized_page)
+
+@pytest.fixture
+def catalog_apage(authorized_page: Page) -> CatalogPage:
+    return CatalogPage(page=authorized_page)
+
+
+@pytest.fixture
+def product_apage(authorized_page: Page) -> ProductPage:
+    return ProductPage(page=authorized_page)
+
+@pytest.fixture
+def cart_apage(authorized_page: Page) -> CartPage:
+    return CartPage(page=authorized_page)
+
+
+
+
+

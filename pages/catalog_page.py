@@ -34,6 +34,13 @@ class CatalogPage(ProductListPage):
         self.reset_all_filter_button = Button(page.get_by_role('link', name='Сбросить всё'), 'Сбросить всё')
 
 
+    @allure.step('Переход назад на Главную страницу')
+    def back_to_main_page(self):
+        self.go_back()
+
+    def check_loaded_with_category(self, category_name: Category):
+        self.check_current_url()
+        self.check_opened_category(category_name)
 
 
 
@@ -69,7 +76,7 @@ class CatalogPage(ProductListPage):
 
     #
 
-    @allure.step('Проверка выбранной категории "{category_name}"')
+    @allure.step('Проверка, что категория "{category_name}" выбрана в каталоге')
     def check_selected_filter(self, category_name: Category):
         self.catalog_selected_filter.check_elements(category_name)
         self.title_category.check_have_text(category_name)
@@ -84,6 +91,11 @@ class CatalogPage(ProductListPage):
             card = CardCatalogComponent(self.page,self.cards.nth(i))
 
             card.check_name_have_category(category_name.lower())
+
+    @allure.step('Проверить открытие каталога с выбранной категорией "{category_name}"')
+    def check_opened_category(self, category_name: Category):
+        self.check_selected_filter(category_name)
+        self.check_products_category(category_name.text_name)
 
 
 

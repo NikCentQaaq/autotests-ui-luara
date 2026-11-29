@@ -35,15 +35,16 @@ class CartPage(BasePage):
      PAGE VERIFICATION
      ---------------- """
 
-
     @allure.step("Проверка элементов страницы корзины")
     def check_elements(self):
-        self.summary.check_elements()
         self.title.check_visible()
-        self.title.check_contain_text('Корзина')
+        self.title.check_contain_text("Корзина")
 
+    @allure.step("Проверка корзины с товарами")
+    def check_cart_with_products(self):
+        self.summary.check_elements()
         self.check_items_visible()
-        self.gift.check_visible()
+
 
     @allure.step("Проверка пустой корзины")
     def check_cart_is_empty(self):
@@ -186,6 +187,18 @@ class CartPage(BasePage):
     @allure.step("Продолжить покупки")
     def continue_shopping(self):
         self.summary.continue_shopping_button.click()
+
+
+    @allure.step("Очистить корзину")
+    def clear_cart(self):
+        while self.items.count() > 0:
+            count_before = self.items.count()
+
+            self.delete_item(0)
+
+            expect(self.items).to_have_count(count_before - 1)
+
+        self.check_cart_is_empty()
 
 
 

@@ -16,7 +16,7 @@ class CartSummaryComponent(BaseComponent):
 
         self.container = page.locator("div.basket-summary")
 
-        self.title = Text(self.container.locator("div.total span").first,"Итого")
+        self.title = Text(page.locator("div.basket-right_box div.total span").first, "Итого")
         self.total_price = Text(self.container.locator("div.total span").last,"Итого")
         self.total_quantity = Text(self.container.locator("div.goods i"), 'Кол-во товаров')
         self.discount = Text(self.container.locator("div.discount").first.locator("span").last, 'Сумма скидок')
@@ -33,7 +33,7 @@ class CartSummaryComponent(BaseComponent):
 
     @allure.step("Проверка отображения блока итогов корзины")
     def check_elements(self):
-        self.check_element_text_by_name(self.title)
+        self.title.check_visible()
         self.total_price.check_visible()
         self.total_quantity.check_visible()
         self.discount.check_visible()

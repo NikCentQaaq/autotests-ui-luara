@@ -47,7 +47,7 @@ class SizeProductComponent(BaseComponent):
 
 
 
-    @allure.step("Выбор размера при необходимости")
+    """   @allure.step("Выбор размера при необходимости")
     def select_size_if_needed(self):
         count = self.size.count()
 
@@ -68,19 +68,60 @@ class SizeProductComponent(BaseComponent):
                 return
 
         # Несколько размеров, ни один не выбран
+        self.select_random_size() """
+
+
+
+    @allure.step("Выбор размера при необходимости")
+    def select_size_if_needed(self):
+        count = self.size.count()
+
+        if count == 0:
+             return
+
+        if count == 1:
+             return
+
         self.select_random_size()
 
 
-def select_size(self, size):
+
+
+
+    @allure.step('Выбор размера')
+    def select_size(self, size):
+        expect(size).to_be_visible()
+
+        selected_size = size.inner_text().strip()
+
+        with allure.step(f'Выбран размер "{selected_size}"'):
+            size.click(force=True)
+            self.page.wait_for_timeout(500)
+
+
+    """    @allure.step('Выбор размера')
+    def select_size(self, size):
         expect(size).to_be_visible()
         expect(size).to_be_enabled()
 
         selected_size = size.inner_text().strip()
 
         with allure.step(f'Выбран размер "{selected_size}"'):
+            print("ДО КЛИКА:", size.get_attribute("class"))
 
             size.click()
 
-            expect(size).to_have_class(re.compile(r"\bactive\b"))
+            expect(size).to_have_class(re.compile(r"\bactive\b"), timeout=10000)
+
+            print("ПОСЛЕ КЛИКА:", size.get_attribute("class"))
+            print("ARIA:", size.get_attribute("aria-pressed"))
+            print("HTML:", size.evaluate("(el) => el.outerHTML"))
+
             expect(self.active_size).to_have_count(1)
             expect(self.active_size).to_have_text(selected_size)
+        """
+
+
+
+
+

@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Generator
 
 import allure
 from playwright.sync_api import Playwright, Page
@@ -15,7 +16,7 @@ def initialize_playwright_page(
         test_name: str,
         request,
         storage_state: str | None = None
-) -> Page:
+) -> Generator[Page, None, None]:
     """
     Создает и настраивает объект Page Playwright для выполнения теста.
 
@@ -42,6 +43,10 @@ def initialize_playwright_page(
     page = context.new_page()
 
     yield page
+
+
+    if not browser.is_connected():
+        return
 
     trace_path = settings.tracing_dir.joinpath(f'{test_name}.zip')
     context.tracing.stop(path=trace_path)
