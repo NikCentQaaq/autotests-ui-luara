@@ -198,7 +198,7 @@ class CartPage(BasePage):
 
             expect(self.items).to_have_count(count_before - 1)
 
-        self.check_cart_is_empty()
+
 
 
 

@@ -33,48 +33,66 @@ def initialize_playwright_page(
     - закрывает браузер.
     """
 
-    browser = playwright[browser_type].launch(headless=settings.headless)
+    browser = playwright[browser_type].launch(
+        headless=settings.headless
+    )
+
     context = browser.new_context(
         base_url=settings.get_base_url(),
         storage_state=storage_state,
         record_video_dir=settings.videos_dir
     )
-    context.tracing.start(screenshots=True, snapshots=True, sources=True)
+
     page = context.new_page()
 
-    yield page
-
-
-    if not browser.is_connected():
-        return
-
     trace_path = settings.tracing_dir.joinpath(f'{test_name}.zip')
-    context.tracing.stop(path=trace_path)
+    video = page.video
 
-    video_path = Path(page.video.path())
+    try:
+        context.tracing.start(
+            screenshots=True,
+            snapshots=True,
+            sources=True
+        )
 
-    browser.close()
+        yield page
 
-    # Прикладывать артефакты, если тест упал
-    rep_call = getattr(request.node, "rep_call", None)
+    finally:
+        try:
+            if browser.is_connected():
+                context.tracing.stop(path=trace_path)
+        finally:
+            try:
+                context.close()
+            finally:
+                if browser.is_connected():
+                    browser.close()
 
-    if rep_call is not None and rep_call.failed:
+        rep_call = getattr(request.node, "rep_call", None)
 
-        allure.attach.file(trace_path, name="trace", extension="zip")
-        allure.attach.file(video_path, name="video", attachment_type=allure.attachment_type.WEBM)
+        if rep_call is not None and rep_call.failed:
+            if trace_path.exists():
+                allure.attach.file(
+                    trace_path,
+                    name="trace",
+                    extension="zip"
+                )
 
-    else:
-        trace_path.unlink(missing_ok=True)
-        video_path.unlink(missing_ok=True)
+            if video is not None:
+                video_path = Path(video.path())
 
+                if video_path.exists():
+                    allure.attach.file(
+                        video_path,
+                        name="video",
+                        attachment_type=allure.attachment_type.WEBM
+                    )
+        else:
+            trace_path.unlink(missing_ok=True)
 
-
-
-    # allure.attach.file(settings.tracing_dir.joinpath(f'{test_name}.zip'), name='trace', extension='zip')
-    # allure.attach.file(page.video.path(), name='video', attachment_type=allure.attachment_type.WEBM)
-
-
-
+            if video is not None:
+                video_path = Path(video.path())
+                video_path.unlink(missing_ok=True)
 
 
 

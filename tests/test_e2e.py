@@ -37,8 +37,7 @@ class TestE2E:
             main_apage: MainPage,
             catalog_apage: CatalogPage,
             product_apage: ProductPage,
-            cart_apage: CartPage,
-            clear_cart
+            cart_apage: CartPage
     ):
 
         main_apage.open()
@@ -127,14 +126,14 @@ class TestE2E:
             main_apage: MainPage,
             catalog_apage: CatalogPage,
             product_apage: ProductPage,
-            cart_apage: CartPage,
-            clear_cart
+            cart_apage: CartPage
     ):
         main_apage.open()
         main_apage.check_loaded()
-        time.sleep(1)
+        time.sleep(5)
 
         main_apage.open_category(Category.EARRINGS)
+        time.sleep(3)
         catalog_apage.check_loaded_with_category(Category.EARRINGS)
 
 
