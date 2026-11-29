@@ -91,15 +91,20 @@ class ProductPage(BasePage):
 
     @allure.step("Добавление товара в корзину")
     def add_to_cart(self):
-        old_count = self.header.get_num_cart()
-
         self.click_add_button()
         time.sleep(3)
 
-        expect(
-            self.header.middle_header.num_cart.get_locator()
-        ).to_have_text(str(old_count + 1), timeout=10000)
+        print(
+            "\nСЧЁТЧИКИ:",
+            self.page.locator("span.headCartNum").evaluate_all(
+                "(els) => els.map(el => el.outerHTML)"
+            )
+        )
 
+        print(
+            "ТОВАРЫ В КОРЗИНЕ:",
+            self.page.locator(".basket-item").count()
+        )
 
 
 

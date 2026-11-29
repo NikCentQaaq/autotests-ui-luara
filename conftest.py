@@ -51,22 +51,27 @@ def storage_state(playwright: Playwright):
 
 
 
-
 @pytest.fixture
 def clear_cart(cart_apage: CartPage):
+
+    def empty_cart():
+        cart_apage.open()
+        cart_apage.check_loaded()
+
+        while cart_apage.items.count() > 0:
+            cart_apage.items.first.get_by_role(
+                "button",
+                name="Удалить"
+            ).click()
+
+        expect(cart_apage.items).to_have_count(0, timeout=15000)
+
+    # Очистка перед тестом
+    empty_cart()
+
     yield
 
-    cart_apage.open()
+    # Очистка после теста
+    empty_cart()
 
-    time.sleep(3)
-
-    cart_apage.check_loaded()
-
-    while cart_apage.items.count() > 0:
-        cart_apage.items.first.get_by_role(
-            "button",
-            name="Удалить"
-        ).click()
-
-    expect(cart_apage.items).to_have_count(0, timeout=15000)
 

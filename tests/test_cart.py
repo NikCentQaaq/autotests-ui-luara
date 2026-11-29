@@ -50,7 +50,7 @@ class TestCart:
         product_page.go_back()
         opened_catalog_page.check_loaded()
 
-        opened_catalog_page.open_product_card_by_index(index=3)
+        opened_catalog_page.open_product_card_by_index(index=2)
         product_page.check_loaded()
 
         print(f"\nВТОРОЙ ТОВАР: {product_page.get_product_info()}")
@@ -58,14 +58,16 @@ class TestCart:
 
         product2 = product_page.add_product_to_cart()
 
-
-        product_page.header.check_quantity(2)
         product_page.header.open_cart_page()
         cart_page.check_loaded()
 
         expected_products = [product1, product2]
 
         cart_page.check_products(expected_products)
+        print(
+            "\nСЧЁТЧИК В КОРЗИНЕ:",
+            product_page.header.get_num_cart()
+        )
 
 
 

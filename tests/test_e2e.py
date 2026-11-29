@@ -116,6 +116,9 @@ class TestE2E:
         finally:
             context.close()
 
+        # Очищаем корзину после теста
+        cart_apage.clear_cart()
+
 
 
 
@@ -195,3 +198,6 @@ class TestE2E:
         cart_apage.check_total_price(product2["price"])
         time.sleep(1)
         cart_apage.check_total_quantity_expected(1)
+
+        # Очищаем корзину после теста
+        cart_apage.clear_cart()
