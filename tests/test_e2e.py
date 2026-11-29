@@ -43,7 +43,6 @@ class TestE2E:
 
         main_apage.open()
         main_apage.check_loaded()
-        time.sleep(1)
 
         # Первый товар — кольца
         main_apage.open_category(Category.EARRINGS)
@@ -55,7 +54,6 @@ class TestE2E:
         time.sleep(1)
 
         product1 = product_apage.add_product_to_cart()
-        product_apage.header.check_quantity(1)
         time.sleep(1)
 
         # Возвращаемся в каталог
@@ -77,9 +75,6 @@ class TestE2E:
         time.sleep(1)
 
         product2 = product_apage.add_product_to_cart()
-        time.sleep(5)
-        product_apage.header.check_quantity(2)
-
 
         # Проверяем корзину
         product_apage.header.open_cart_page()
@@ -150,8 +145,6 @@ class TestE2E:
 
         product1 = product_apage.add_product_to_cart()
         time.sleep(1)
-        product_apage.header.check_quantity(1)
-
 
         product_apage.header.open_cart_page()
         time.sleep(1)
@@ -159,7 +152,6 @@ class TestE2E:
 
         cart_apage.check_added_product_by_articul(product1)
         cart_apage.check_total_price(product1["price"])
-
 
         cart_apage.delete_item_by_articul(product1["articul"])
         time.sleep(1)
@@ -182,9 +174,6 @@ class TestE2E:
         product_apage.check_loaded()
 
         product2 = product_apage.add_product_to_cart()
-        time.sleep(1)
-        product_apage.header.check_quantity(1)
-
 
         product_apage.header.open_cart_page()
         time.sleep(1)

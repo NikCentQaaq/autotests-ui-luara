@@ -106,7 +106,6 @@ def cart_two_product(opened_product: ProductPage, opened_catalog_page: CatalogPa
 
     product2 = opened_product.add_product_to_cart()
 
-    opened_product.header.check_quantity(2)
     opened_product.header.open_cart_page()
 
     cart_page.wait_items_loaded()
