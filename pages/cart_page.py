@@ -252,6 +252,11 @@ class CartPage(BasePage):
         item = self.get_item_by_articul(articul)
         item.check_quantity(quantity)
 
+    @allure.step('Проверка отсутствия товара с артикулом "{articul}"')
+    def check_product_not_in_cart(self, articul: str):
+        locator = self.items.filter(has_text=articul)
+        expect(locator).to_have_count(0, timeout=15000)
+
 
 
 
@@ -279,14 +284,9 @@ class CartPage(BasePage):
     def check_total_quantity(self):
         check_equal(self.summary.get_total_quantity(), self.get_items_count())
 
-
-
-
     @allure.step('Проверка количества карточек товаров: {expected}')
     def check_count_items(self, expected: int):
-        actual = self.items.count()
-        check_equal(actual, expected)
-
+        expect(self.items).to_have_count(expected, timeout=15000)
 
     @allure.step('Проверка товара в корзине по Артикулу')
     def check_added_product_by_articul(self, product: ProductInfo):

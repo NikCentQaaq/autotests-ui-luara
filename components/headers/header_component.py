@@ -44,7 +44,7 @@ class HeaderComponent(BaseComponent):
 
 
     @allure.step('Проверка количества товаров в корзине')
-    def check_quantity_cart(self, expected: int):
+    def check_quantity(self, expected: int):
         expect(self.middle_header.num_cart.get_locator()
         ).to_have_text(str(expected))
 

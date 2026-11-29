@@ -88,7 +88,6 @@ class ProductPage(BasePage):
 
     @allure.step("Добавление товара в корзину")
     def add_to_cart(self):
-        self.size.select_size_if_needed()
 
         if self.size.split.get_locator().is_visible(timeout=1000):
             self.size.split.check_visible()
@@ -163,6 +162,7 @@ class ProductPage(BasePage):
     @allure.step('Возвращение назад на страницу каталога')
     def back_to_catalog_page(self):
         self.go_back()
+
 
 
 
