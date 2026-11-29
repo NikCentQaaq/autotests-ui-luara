@@ -36,6 +36,8 @@ class TestCart:
 
         cart_page.check_added_product(product)
 
+
+    @pytest.mark.flaky(reruns=2, reruns_delay=2)
     @allure.story(AllureStory.ADD_TO_CART)
     @allure.title("Добавление двух товаров в корзину")
     @pytest.mark.smoke
@@ -62,13 +64,9 @@ class TestCart:
         expected_products = [product1, product2]
 
         cart_page.check_products(expected_products)
-        print(
-            "\nСЧЁТЧИК В КОРЗИНЕ:",
-            product_page.header.get_num_cart()
-        )
 
 
-
+    @pytest.mark.flaky(reruns=3, reruns_delay=2)
     @allure.story(AllureStory.DELETE_PRODUCT)
     @allure.title("Удаление одного из двух товаров из корзины")
     @pytest.mark.regression

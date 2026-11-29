@@ -18,15 +18,17 @@ from tools.enums.category import Category
 # последовательных действий на сайте LUARA.
 # При слишком интенсивном выполнении сценариев сервер начинает
 # возвращать ответ 503, из-за чего тесты завершаются ошибкой.
+
 # Паузы нужны, чтобы снизить нагрузку на тестируемый сайт и дать
 # серверу время обработать предыдущие операции.
+
 # Они не заменяют ожидания Playwright: для проверки состояния
 # элементов и готовности интерфейса используются expect() и
 # встроенные механизмы ожидания Playwright.
-"""
+
 @allure.epic(AllureEpic.UI)
 class TestE2E:
-
+    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI')
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("Сохранение корзины после восстановления Storage State")
@@ -123,7 +125,7 @@ class TestE2E:
 
 
 
-
+    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI')
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("E2E: Пользователь меняет свой выбор")
@@ -198,4 +200,3 @@ class TestE2E:
         # Очищаем корзину после теста
         cart_apage.clear_cart()
 
-"""

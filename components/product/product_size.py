@@ -68,18 +68,5 @@ class SizeProductComponent(BaseComponent):
     def select_size(self, size):
         expect(size).to_be_visible()
 
-        print("\nДО КЛИКА:")
-        print(size.evaluate("(el) => el.outerHTML"))
-
         size.click(force=True)
         self.page.wait_for_timeout(1000)
-
-        print("\nПОСЛЕ КЛИКА:")
-        print(size.evaluate("(el) => el.outerHTML"))
-
-        print("\nВСЕ ДОСТУПНЫЕ РАЗМЕРЫ:")
-        print(
-            self.size.evaluate_all(
-                "(els) => els.map(el => el.outerHTML)"
-            )
-        )

@@ -189,7 +189,7 @@ class TestFilterCatalog:
 
 
 
-
+    @allure.title('Комбинация нескольких фитров')
     @pytest.mark.regression
     @pytest.mark.parametrize("category", [
         pytest.param(Category.RINGS, id='rings'),

@@ -94,19 +94,6 @@ class ProductPage(BasePage):
         self.click_add_button()
         time.sleep(3)
 
-        print(
-            "\nСЧЁТЧИКИ:",
-            self.page.locator("span.headCartNum").evaluate_all(
-                "(els) => els.map(el => el.outerHTML)"
-            )
-        )
-
-        print(
-            "ТОВАРЫ В КОРЗИНЕ:",
-            self.page.locator(".basket-item").count()
-        )
-
-
 
 
 

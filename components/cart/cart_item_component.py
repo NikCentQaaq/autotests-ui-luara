@@ -108,7 +108,7 @@ class CartItemComponent(BaseComponent):
 
     @allure.step('Увеличение количества товара на {quantity}')
     def plus_quantity(self, quantity: int = 1):
-        print(self.button_plus.get_locator().count())
+
         for i in range(quantity):
             old_quantity = self.get_quantity()
 
