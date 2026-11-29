@@ -37,7 +37,7 @@ jobs:
 
       - name: Run Playwright tests
         run: |
-          pytest --alluredir=allure-results --numprocesses 2
+          pytest --alluredir=allure-results --numprocesses 2 --dist loadgroup
 
       - name: Upload Allure results
         if: always()

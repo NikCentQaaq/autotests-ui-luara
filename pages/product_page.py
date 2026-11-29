@@ -82,7 +82,7 @@ class ProductPage(BasePage):
         self.add_button.click()
 
     def check_num_cart_into_header(self, expected_num: int):
-        self.header.check_quantity_cart(expected_num)
+        self.header.check_quantity(expected_num)
 
 
 

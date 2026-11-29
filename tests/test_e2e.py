@@ -1,5 +1,7 @@
 import time
 import allure
+import pytest
+
 from config import settings
 from pages.cart_page import CartPage
 from pages.catalog_page import CatalogPage
@@ -10,9 +12,23 @@ from tools.enums.category import Category
 
 
 
+
+
+# В E2E-тестах используются time.sleep() для ограничения частоты
+# последовательных действий на сайте LUARA.
+# При слишком интенсивном выполнении сценариев сервер начинает
+# возвращать ответ 503, из-за чего тесты завершаются ошибкой.
+# Паузы нужны, чтобы снизить нагрузку на тестируемый сайт и дать
+# серверу время обработать предыдущие операции.
+# Они не заменяют ожидания Playwright: для проверки состояния
+# элементов и готовности интерфейса используются expect() и
+# встроенные механизмы ожидания Playwright.
+
 @allure.epic(AllureEpic.UI)
 class TestE2E:
 
+    @pytest.mark.e2e
+    @pytest.mark.xdist_group("e2e")
     @allure.title("Сохранение корзины после восстановления Storage State")
     @allure.feature(AllureStory.PROFILE)
     @allure.story(AllureStory.ADD_TO_CART)
@@ -62,7 +78,7 @@ class TestE2E:
 
         product2 = product_apage.add_product_to_cart()
         time.sleep(5)
-        product_apage.header.check_quantity_cart(2)
+        product_apage.header.check_quantity(2)
 
 
         # Проверяем корзину
@@ -79,25 +95,29 @@ class TestE2E:
         # Проверяем сохранность корзины в новом контексте
         browser = product_apage.page.context.browser
 
+
         context = browser.new_context(base_url=settings.get_base_url(), storage_state=product_apage.page.context.storage_state())
 
-        page = context.new_page()
+        try:
+            page = context.new_page()
 
-        new_main_page = MainPage(page)
-        new_cart_page = CartPage(page)
+            new_main_page = MainPage(page)
+            new_cart_page = CartPage(page)
 
-        new_main_page.open()
-        new_main_page.check_loaded()
-        time.sleep(1)
+            new_main_page.open()
+            new_main_page.check_loaded()
+            time.sleep(1)
 
-        new_main_page.header.open_cart_page()
-        new_cart_page.check_loaded()
-        new_cart_page.check_cart_with_products()
-        new_cart_page.check_products(expected_products)
+            new_main_page.header.open_cart_page()
+            new_cart_page.check_loaded()
+            new_cart_page.check_cart_with_products()
+            new_cart_page.check_products(expected_products)
 
+        finally:
+            context.close()
 
-        context.close()
-
+    @pytest.mark.e2e
+    @pytest.mark.xdist_group("e2e")
     @allure.title("E2E: Пользователь меняет свой выбор")
     @allure.feature(AllureFeature.CART)
     @allure.story(AllureStory.ADD_TO_CART)
@@ -157,7 +177,7 @@ class TestE2E:
 
         product2 = product_apage.add_product_to_cart()
         time.sleep(1)
-        product_apage.header.check_quantity_cart(1)
+        product_apage.header.check_quantity(1)
 
 
         product_apage.header.open_cart_page()
