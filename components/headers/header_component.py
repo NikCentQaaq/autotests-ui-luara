@@ -35,12 +35,10 @@ class HeaderComponent(BaseComponent):
     def open_cart_page(self):
         self.middle_header.click_cart()
 
-
-
     @allure.step('Получение количества товаров в корзине')
     def get_num_cart(self) -> int:
-
-        return int(self.middle_header.num_cart.get_text())
+        count = self.middle_header.num_cart.get_text()
+        return int(count) if count else 0
 
 
     @allure.step('Проверка количества товаров в корзине')

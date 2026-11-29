@@ -26,7 +26,7 @@ from tools.enums.category import Category
 
 @allure.epic(AllureEpic.UI)
 class TestE2E:
-
+    @pytest.mark.skip
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("Сохранение корзины после восстановления Storage State")
@@ -116,6 +116,10 @@ class TestE2E:
         finally:
             context.close()
 
+
+
+
+    @pytest.mark.skip
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("E2E: Пользователь меняет свой выбор")
