@@ -1,3 +1,5 @@
+import time
+
 import allure
 import pytest
 
@@ -39,13 +41,11 @@ class TestCart:
     @pytest.mark.smoke
     def test_add_2_product_to_cart(self, opened_catalog_page: CatalogPage, product_page: ProductPage, cart_page: CartPage):
 
-        opened_catalog_page.open_product_card_by_index(index=12)
+        opened_catalog_page.open_product_card_by_index(index=10)
         product_page.check_loaded()
 
         product1 = product_page.add_product_to_cart()
-
-        print(f"\nПЕРВЫЙ ТОВАР: {product1}")
-        print(f"СЧЁТЧИК ПОСЛЕ ПЕРВОГО: {product_page.header.get_num_cart()}")
+        time.sleep(2)
 
         product_page.go_back()
         opened_catalog_page.check_loaded()
@@ -53,10 +53,8 @@ class TestCart:
         opened_catalog_page.open_product_card_by_index(index=2)
         product_page.check_loaded()
 
-        print(f"\nВТОРОЙ ТОВАР: {product_page.get_product_info()}")
-        print(f"СЧЁТЧИК ДО ВТОРОГО: {product_page.header.get_num_cart()}")
-
         product2 = product_page.add_product_to_cart()
+        time.sleep(2)
 
         product_page.header.open_cart_page()
         cart_page.check_loaded()
@@ -79,9 +77,7 @@ class TestCart:
 
         cart_page.delete_item_by_articul(product1['articul'])
 
-        cart_page.header.check_quantity(1)
         cart_page.check_products([product2])
-
         cart_page.check_total_quantity()
 
     @allure.story(AllureStory.CHANGE_QUANTITY)

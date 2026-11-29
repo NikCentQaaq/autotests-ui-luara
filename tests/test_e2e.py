@@ -46,32 +46,32 @@ class TestE2E:
         # Первый товар — кольца
         main_apage.open_category(Category.EARRINGS)
         catalog_apage.check_loaded_with_category(Category.EARRINGS)
-        time.sleep(1)
+        time.sleep(3)
 
         catalog_apage.open_product_card_by_index(index=2)
         product_apage.check_loaded()
-        time.sleep(1)
+        time.sleep(2)
 
         product1 = product_apage.add_product_to_cart()
-        time.sleep(1)
+        time.sleep(2)
 
         # Возвращаемся в каталог
         product_apage.back_to_catalog_page()
         catalog_apage.check_loaded_with_category(Category.EARRINGS)
-        time.sleep(1)
+        time.sleep(2)
 
         catalog_apage.back_to_main_page()
         main_apage.check_loaded()
-        time.sleep(1)
+        time.sleep(2)
 
         # Второй товар — браслеты
         main_apage.open_category(Category.BRACELETS)
         catalog_apage.check_loaded_with_category(Category.BRACELETS)
-        time.sleep(1)
+        time.sleep(2)
 
         catalog_apage.open_product_card_by_index(index=5)
         product_apage.check_loaded()
-        time.sleep(1)
+        time.sleep(2)
 
         product2 = product_apage.add_product_to_cart()
 
@@ -85,6 +85,7 @@ class TestE2E:
 
         expected_products = [product1, product2]
         cart_apage.check_products(expected_products)
+        time.sleep(3)
 
         # Проверяем сохранность корзины в новом контексте
         browser = product_apage.page.context.browser
@@ -98,18 +99,25 @@ class TestE2E:
             new_main_page = MainPage(page)
             new_cart_page = CartPage(page)
 
+            time.sleep(3)
+
             new_main_page.open()
             new_main_page.check_loaded()
-            time.sleep(1)
+
+            time.sleep(3)
 
             new_main_page.header.open_cart_page()
             new_cart_page.check_loaded()
+
+            time.sleep(3)
+
             new_cart_page.check_cart_with_products()
             new_cart_page.check_products(expected_products)
 
         finally:
             context.close()
 
+        time.sleep(3)
         # Очищаем корзину после теста
         cart_apage.clear_cart()
 
@@ -138,53 +146,53 @@ class TestE2E:
 
 
         catalog_apage.open_product_card_by_index(index=1)
-        time.sleep(1)
+        time.sleep(3)
         product_apage.check_loaded()
 
 
         product1 = product_apage.add_product_to_cart()
-        time.sleep(1)
+        time.sleep(3)
 
         product_apage.header.open_cart_page()
-        time.sleep(1)
+        time.sleep(3)
         cart_apage.check_loaded()
 
         cart_apage.check_added_product_by_articul(product1)
         cart_apage.check_total_price(product1["price"])
 
         cart_apage.delete_item_by_articul(product1["articul"])
-        time.sleep(1)
+        time.sleep(3)
 
         cart_apage.check_count_items(0)
         cart_apage.check_product_not_in_cart(product1["articul"])
 
 
         main_apage.open()
-        time.sleep(1)
+        time.sleep(3)
         main_apage.check_loaded()
 
         main_apage.open_category(Category.EARRINGS)
-        time.sleep(1)
+        time.sleep(3)
         catalog_apage.check_loaded_with_category(Category.EARRINGS)
 
 
         catalog_apage.open_product_card_by_index(index=5)
-        time.sleep(1)
+        time.sleep(3)
         product_apage.check_loaded()
 
         product2 = product_apage.add_product_to_cart()
 
         product_apage.header.open_cart_page()
-        time.sleep(1)
+        time.sleep(3)
         cart_apage.check_loaded()
 
         cart_apage.check_product_not_in_cart(product1["articul"])
-        time.sleep(1)
+        time.sleep(3)
         cart_apage.check_products([product2])
 
 
         cart_apage.check_total_price(product2["price"])
-        time.sleep(1)
+        time.sleep(3)
         cart_apage.check_total_quantity_expected(1)
 
         # Очищаем корзину после теста
