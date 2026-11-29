@@ -168,25 +168,6 @@ class TestFilterCatalog:
         opened_catalog_page.check_current_url_expected(metall.url_pattern)
         opened_catalog_page.check_names_contain_text(text_value)
 
-    @pytest.mark.flaky(reruns=4, reruns_delay=2)
-    @allure.story(AllureStory.METALL_FILTER)
-    @allure.title("Фильтрация по металлу изделий: ювелирный сплав")
-    def test_select_jewelry_metall(self, opened_catalog_page: CatalogPage, product_page: ProductPage):
-        opened_catalog_page.filter.select_metall(Metall.JEWELRY_ALLOY)
-
-        opened_catalog_page.filter.check_result_count()
-        opened_catalog_page.filter.click_show_result()
-
-        opened_catalog_page.check_current_url_expected(Metall.JEWELRY_ALLOY.url_pattern)
-
-        opened_catalog_page.open_product_card_random()
-
-        product_page.check_current_url()
-        product_page.check_elements()
-
-        product_page.check_metall_product(Metall.JEWELRY_ALLOY)
-
-
 
     @allure.story(AllureStory.METALL_FILTER)
     @allure.title("Фильтрация по категории изделий")

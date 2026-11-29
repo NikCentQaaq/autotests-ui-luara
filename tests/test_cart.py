@@ -39,7 +39,7 @@ class TestCart:
     @pytest.mark.smoke
     def test_add_2_product_to_cart(self, opened_catalog_page: CatalogPage, product_page: ProductPage, cart_page: CartPage):
 
-        opened_catalog_page.open_product_card_by_index(index=5)
+        opened_catalog_page.open_product_card_by_index(index=12)
         product_page.check_loaded()
 
         product1 = product_page.add_product_to_cart()
@@ -50,7 +50,7 @@ class TestCart:
         product_page.go_back()
         opened_catalog_page.check_loaded()
 
-        opened_catalog_page.open_product_card_by_index(index=6)
+        opened_catalog_page.open_product_card_by_index(index=3)
         product_page.check_loaded()
 
         print(f"\nВТОРОЙ ТОВАР: {product_page.get_product_info()}")
