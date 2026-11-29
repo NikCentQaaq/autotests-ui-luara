@@ -78,6 +78,7 @@ class TestCart:
         cart_page.delete_item_by_articul(product1['articul'])
 
         cart_page.check_products([product2])
+        time.sleep(2)
         cart_page.check_total_quantity()
 
     @allure.story(AllureStory.CHANGE_QUANTITY)

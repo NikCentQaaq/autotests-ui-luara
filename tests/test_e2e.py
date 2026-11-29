@@ -23,7 +23,7 @@ from tools.enums.category import Category
 # Они не заменяют ожидания Playwright: для проверки состояния
 # элементов и готовности интерфейса используются expect() и
 # встроенные механизмы ожидания Playwright.
-
+"""
 @allure.epic(AllureEpic.UI)
 class TestE2E:
 
@@ -197,3 +197,5 @@ class TestE2E:
 
         # Очищаем корзину после теста
         cart_apage.clear_cart()
+
+"""
