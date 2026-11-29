@@ -28,7 +28,7 @@ from tools.enums.category import Category
 
 @allure.epic(AllureEpic.UI)
 class TestE2E:
-    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI')
+    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI. Локально Passed')
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("Сохранение корзины после восстановления Storage State")
@@ -125,7 +125,7 @@ class TestE2E:
 
 
 
-    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI')
+    @pytest.mark.skip(reason='Нестабильная инфраструктура сайта на CI. Локально Passed')
     @pytest.mark.e2e
     @pytest.mark.xdist_group("e2e")
     @allure.title("E2E: Пользователь меняет свой выбор")
