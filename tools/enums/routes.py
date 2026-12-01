@@ -5,12 +5,13 @@ class Rout(StrEnum):
     MAIN = ""
     CATALOG = "catalog"
     CART = "personal/cart"
-    SEARCH = "/search"
+    SEARCH = "search"
 
-    LOGIN = "/login"
-    AKTSII = "/aktsii"
-    MAGAZINES = "/magazines"
-    PERSONAL = "/personal"
+    LOGIN = "login"
+    AKTSII = "aktsii"
+    MAGAZINES = "magazines"
+    PERSONAL = "personal"
+    PRODUCT = "product"
 
 
 

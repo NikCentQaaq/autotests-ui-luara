@@ -1,3 +1,4 @@
+import re
 import time
 
 import allure
@@ -9,15 +10,20 @@ from components.product.product_size import SizeProductComponent
 from elements.button import Button
 from elements.container import Container
 from elements.image import Image
-from elements.link import Link
 from elements.text import Text
 from pages.base_page import BasePage
 from tools.enums.category import Category, Metall
+from tools.enums.routes import Rout
 from tools.function import parse_int_price, check_equal
 from tools.models.product_info import ProductInfo
 
 
 class ProductPage(BasePage):
+
+    ROUTE = Rout.PRODUCT
+
+    class ProductPage(BasePage):
+        URL_PATTERN = re.compile(r"luara-art\.ru/catalog/product/[^/]+/?$")
 
     def __init__(self, page: Page):
         super().__init__(page)

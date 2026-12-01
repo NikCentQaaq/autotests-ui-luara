@@ -1,3 +1,5 @@
+import re
+
 import allure
 from playwright.sync_api import Page
 
@@ -11,6 +13,7 @@ from tools.enums.routes import Rout
 class MainPage(BasePage):
 
     ROUTE = Rout.MAIN
+    URL_PATTERN = re.compile(r"luara-art\.ru/?$")
 
     def __init__(self, page: Page):
         super().__init__(page)

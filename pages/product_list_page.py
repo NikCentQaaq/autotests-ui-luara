@@ -47,9 +47,14 @@ class ProductListPage(BasePage):
     def open_product_card_by_index(self, index: int):
         self.get_card(index).open()
 
+
+
     @allure.step('Открытие случайной карточки товара')
     def open_product_card_random(self):
         count_cards = self.cards.count()
+
+        assert count_cards > 0, 'В каталоге нет карточек товаров — открывать нечего'
+
         index = randint(0, count_cards - 1)
 
         self.open_product_card_by_index(index)

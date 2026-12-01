@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 import re
 from typing import Pattern
 
@@ -12,9 +13,11 @@ from tools.logger import get_logger
 
 logger = get_logger('BasePage')
 
-class BasePage:
+class BasePage(ABC):
 
     ROUTE = Rout.MAIN
+    URL_PATTERN: Pattern[str] | None = None
+
 
     def __init__(self, page: Page):
         self.page = page
@@ -47,13 +50,20 @@ class BasePage:
             logger.info(step)
             expect(self.page).to_have_url(expected_url)
 
+
+
     def check_current_url(self):
         step = f'Проверка соответствует ли текущий URL {self.ROUTE}'
 
         with allure.step(step):
             logger.info(step)
-            expect(self.page).to_have_url(re.compile(f".*{self.ROUTE}.*"))
 
+            if self.URL_PATTERN is None:
+                raise AssertionError(
+                    f"{type(self).__name__}: не задан URL_PATTERN — проверка URL невозможна"
+                )
+
+            expect(self.page).to_have_url(self.URL_PATTERN)
 
 
     def check_current_url_contains(self, expected: str):
@@ -84,13 +94,14 @@ class BasePage:
 
 
 
-
+    @abstractmethod
     def check_elements(self):
         """
         Проверка всех обязательных элементов страницы.
-        Переопределяется в наследниках.
+        Каждый наследник обязан определить свой набор обязательных элементов.
+
+        проверка падает, если метод не переопределен
         """
-        pass
 
 
     @allure.step('Проверка загрузки страницы')

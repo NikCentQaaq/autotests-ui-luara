@@ -1,3 +1,5 @@
+import re
+
 import allure
 from playwright.sync_api import Page, expect
 
@@ -15,6 +17,7 @@ from tools.models.product_info import ProductInfo
 
 class CartPage(BasePage):
     ROUTE = Rout.CART
+    URL_PATTERN = re.compile(r"luara-art\.ru/personal/cart/?$")
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -25,8 +28,7 @@ class CartPage(BasePage):
 
         self.items = page.locator("div.basket-block_item:not(.is-gift)")  # CartItemComponent
 
-
-        self.title = Text(page.get_by_text('Корзина'), "Корзина")
+        self.title = Text(page.get_by_role("heading", name="Корзина"), "Корзина")
         self.gift = Container(page.locator("div.basket-block_item.is-gift"), 'Блок Подарок')
 
 

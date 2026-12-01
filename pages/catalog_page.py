@@ -20,6 +20,7 @@ from tools.function import check_equal
 class CatalogPage(ProductListPage):
 
     ROUTE = Rout.CATALOG
+    URL_PATTERN = re.compile(r"luara-art\.ru/catalog(?!/product)(/.*?)?(\?.*)?$")
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -48,6 +49,13 @@ class CatalogPage(ProductListPage):
     def check_loaded_without_filter(self):
         self.check_current_url()
         self.check_elements_without_filter()
+
+    @allure.step('Проверка элементов Страницы Каталога')
+    def check_elements(self):
+        self.catalog_header.check_title_catalog_filter()
+        self.filter.check_elements()
+
+
 
 
 
@@ -87,10 +95,13 @@ class CatalogPage(ProductListPage):
     def check_products_category(self, category_name: Category):
         count_cards = self.cards.count()
 
+        assert count_cards > 0, 'В каталоге нет карточек товаров — проверка категории невозможна'
+
         for i in range(count_cards):
-            card = CardCatalogComponent(self.page,self.cards.nth(i))
+            card = CardCatalogComponent(self.page, self.cards.nth(i))
 
             card.check_name_have_category(category_name.lower())
+
 
     @allure.step('Проверить открытие каталога с выбранной категорией "{category_name}"')
     def check_opened_category(self, category_name: Category):
@@ -122,6 +133,7 @@ class CatalogPage(ProductListPage):
     @allure.step('Проверка, что названия товаров содержат {value}')
     def check_names_contain_text(self, value: str):
         names = self.get_products_names()
+        assert len(names) > 0, 'В каталоге нет карточек товаров — проверка названий невозможна'
 
         for name in names:
             assert value.lower() in name.lower(), f'Название товара {name} не содержит {value}'
@@ -130,6 +142,7 @@ class CatalogPage(ProductListPage):
     @allure.step("Проверка сортировки по возрастанию цены")
     def check_prices_sorted_asc(self):
         prices = self.get_products_prices()
+        assert len(prices) > 0, 'В каталоге нет карточек товаров — проверка сортировки невозможна'
 
         assert prices == sorted(prices), f'Цены отсортированы неверно'
 
@@ -137,6 +150,7 @@ class CatalogPage(ProductListPage):
     @allure.step("Проверка сортировки по убыванию цены")
     def check_prices_sorted_desc(self):
         prices = self.get_products_prices()
+        assert len(prices) > 0, 'В каталоге нет карточек товаров — проверка сортировки невозможна'
 
         assert prices == sorted(prices, reverse=True), f'Цены отсортированы неверно'
 

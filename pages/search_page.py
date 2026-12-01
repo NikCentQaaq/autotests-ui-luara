@@ -1,3 +1,5 @@
+import re
+
 import allure
 from playwright.sync_api import Page, expect
 
@@ -10,11 +12,12 @@ from tools.enums.routes import Rout
 class SearchPage(ProductListPage):
 
     ROUTE = Rout.SEARCH
+    URL_PATTERN = re.compile(r"luara-art\.ru/search(/|$|\?)")
 
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.title = Text(page.get_by_text('Результаты поиска'), 'Результаты поиска')
+        self.title = Text(page.get_by_role('heading', name='Результаты поиска'), 'Результаты поиска')
 
         self.empty_title = Text(page.get_by_role('heading', name='Результаты поиска'), 'Результаты поиска')
         self.empty_description = Text(page.get_by_text('Сожалеем, но ничего не найдено.'), 'Сожалеем, но ничего не найдено.')
