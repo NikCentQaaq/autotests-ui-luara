@@ -51,6 +51,7 @@ class ProductListPage(BasePage):
 
     @allure.step('Открытие случайной карточки товара')
     def open_product_card_random(self):
+        expect(self.cards.first).to_be_visible(timeout=15_000)
         count_cards = self.cards.count()
 
         assert count_cards > 0, 'В каталоге нет карточек товаров — открывать нечего'
