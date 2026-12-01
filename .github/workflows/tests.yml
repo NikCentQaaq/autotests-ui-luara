@@ -29,16 +29,11 @@ jobs:
         with:
           python-version: '3.13'
 
-
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           playwright install --with-deps chromium firefox webkit
-          
-          
-          
 
       - name: Create .env
         env:
@@ -56,9 +51,6 @@ jobs:
             echo "TEST_USER.LOGIN='$TEST_LOGIN'"
             echo "TEST_USER.PASSWORD='$TEST_PASSWORD'"
           } > .env
-
-
-
 
       - name: Run Playwright tests
         run: |
@@ -122,7 +114,6 @@ jobs:
       - name: Generate Allure Report
         run: |
           allure generate allure-results --clean -o allure-report
-
           test -f allure-report/index.html
 
       - name: Save report history
@@ -139,14 +130,25 @@ jobs:
             find report-archive -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -n
           )
 
-          if [ "${#old_reports[@]}" -gt 20 ]; then
-            for old in "${old_reports[@]:0:${#old_reports[@]}-20}"; do
+          if [ "${#old_reports[@]}" -gt 5 ]; then
+            for old in "${old_reports[@]:0:${#old_reports[@]}-5}"; do
               rm -rf "report-archive/$old"
             done
           fi
 
           mkdir -p allure-report/reports
           cp -a report-archive/. allure-report/reports/
+
+      - name: Check report size
+        run: |
+          echo "=== Total report size ==="
+          du -sh allure-report
+
+          echo "=== Files larger than 20 MB ==="
+          find allure-report -type f -size +20M -exec ls -lh {} \;
+
+          echo "=== Largest directories ==="
+          du -ah allure-report | sort -hr | head -20
 
       - name: Deploy report to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
