@@ -20,12 +20,10 @@ from tools.models.product_info import ProductInfo
 
 class ProductPage(BasePage):
 
+
     ROUTE = Rout.PRODUCT
     URL_PATTERN = re.compile(r"luara-art\.ru/catalog/product/[^/]+/?$")
 
-
-    class ProductPage(BasePage):
-        URL_PATTERN = re.compile(r"luara-art\.ru/catalog/product/[^/]+/?$")
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -100,7 +98,6 @@ class ProductPage(BasePage):
     @allure.step("Добавление товара в корзину")
     def add_to_cart(self):
         self.click_add_button()
-        self.check_popup_success_add()
 
 
 

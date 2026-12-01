@@ -54,6 +54,11 @@ class HeaderComponent(BaseComponent):
         self.middle_header.input_search(value)
         self.middle_header.click_all_search_button()
 
+    @allure.step('Поиск без результатов "{value}"')
+    def search_with_no_results(self, value: str):
+        self.middle_header.input_search(value)
+        self.middle_header.click_search_button()
+
     @allure.step("Открытие главной страницы")
     def open_main_page(self):
         self.middle_header.click_logo()

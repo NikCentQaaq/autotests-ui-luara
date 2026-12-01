@@ -56,7 +56,7 @@ class TestSearch:
         pytest.param('кольцо'*20, id='long string')
     ])
     def test_search_with_no_results(self, value, opened_main_page: MainPage, search_page: SearchPage):
-        opened_main_page.header.search(value)
+        opened_main_page.header.search_with_no_results(value)
         search_page.check_current_url()
         search_page.check_no_search_results()
 
