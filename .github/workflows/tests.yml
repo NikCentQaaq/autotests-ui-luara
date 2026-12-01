@@ -46,7 +46,7 @@ jobs:
           {
             echo "BASE_URL='https://luara-art.ru'"
             echo "HEADLESS=true"
-            echo 'BROWSERS=["chromium"]'
+            echo 'BROWSERS=["chromium", "webkit", "firefox"]'
             echo "VIDEOS_DIR='./videos'"
             echo "TRACING_DIR='./tracing'"
             echo "ALLURE_RESULTS_DIR=./allure-results"

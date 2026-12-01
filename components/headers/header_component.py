@@ -46,10 +46,13 @@ class HeaderComponent(BaseComponent):
         expect(self.middle_header.num_cart.get_locator()
         ).to_have_text(str(expected))
 
+
+
+
     @allure.step('Поиск товара "{value}"')
     def search(self, value: str):
         self.middle_header.input_search(value)
-        self.middle_header.click_search_button()
+        self.middle_header.click_all_search_button()
 
     @allure.step("Открытие главной страницы")
     def open_main_page(self):

@@ -21,6 +21,10 @@ class MiddleHeaderComponent(BaseComponent):
         self.search_input = Input(page.get_by_placeholder('Искать на Luara'), 'Поиск')
         self.search_button = Button(page.get_by_role('button', name='Найти'), 'Найти')
 
+        self.button_all_search_results = Button(page.get_by_role("option",name="Все результаты по запросу"), "Все результаты по запросу")
+
+
+
         self.login = Link(page.get_by_role('link', name='Войти'), name='Войти')
         self.personal = Link(page.get_by_role('link', name='Профиль'), 'Профиль')
 
@@ -65,6 +69,10 @@ class MiddleHeaderComponent(BaseComponent):
     @allure.step('Нажатие кнопки "Поиск')
     def click_search_button(self):
         self.search_button.click()
+
+    @allure.step('Нажатие кнопки "Все результаты по запросу"')
+    def click_all_search_button(self):
+        self.button_all_search_results.click()
 
     @allure.step('Нажатие на Логотип')
     def click_logo(self):
