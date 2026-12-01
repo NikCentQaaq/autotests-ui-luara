@@ -22,7 +22,7 @@ class TestCart:
     @pytest.mark.parametrize(
         "opened_product", # параметр передается в фикстуру!
         [
-            pytest.param(TestProducts.BROOCH, id=TestProducts.BROOCH),
+            pytest.param(TestProducts.EARINGS, id=TestProducts.EARINGS),
             pytest.param(TestProducts.BRACELET_ONE_SIZE, id=TestProducts.BRACELET_ONE_SIZE)
         ],
         indirect=True
@@ -45,7 +45,7 @@ class TestCart:
     @pytest.mark.smoke
     def test_add_2_product_to_cart(self, opened_catalog_page: CatalogPage, product_page: ProductPage, cart_page: CartPage):
 
-        opened_catalog_page.open_product_card_by_articul(TestProducts.BROOCH)
+        opened_catalog_page.open_product_card_by_articul(TestProducts.EARINGS)
         product_page.check_loaded()
 
         product1 = product_page.add_product_to_cart()
