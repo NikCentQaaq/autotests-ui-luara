@@ -21,6 +21,8 @@ from tools.models.product_info import ProductInfo
 class ProductPage(BasePage):
 
     ROUTE = Rout.PRODUCT
+    URL_PATTERN = re.compile(r"luara-art\.ru/catalog/product/[^/]+/?$")
+
 
     class ProductPage(BasePage):
         URL_PATTERN = re.compile(r"luara-art\.ru/catalog/product/[^/]+/?$")

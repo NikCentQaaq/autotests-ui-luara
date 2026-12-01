@@ -50,6 +50,8 @@ def storage_state(playwright: Playwright):
 
 
 
+"""    Была написала для Е2Е тестов, которые сейчас неактивны
+
 
 @pytest.fixture
 def clear_cart(cart_apage: CartPage):
@@ -79,5 +81,6 @@ def clear_cart(cart_apage: CartPage):
 
     # Очистка после теста
     empty_cart()
+"""
 
 

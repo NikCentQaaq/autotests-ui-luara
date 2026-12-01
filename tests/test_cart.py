@@ -6,6 +6,8 @@ import pytest
 from pages.cart_page import CartPage
 from pages.catalog_page import CatalogPage
 from pages.product_page import ProductPage
+from tests.test_product import TestProduct
+from tools.data.products import TestProducts
 from tools.enums.allure_enum import AllureEpic, AllureFeature, AllureStory
 
 @allure.epic(AllureEpic.UI)
@@ -20,8 +22,8 @@ class TestCart:
     @pytest.mark.parametrize(
         "opened_product", # параметр передается в фикстуру!
         [
-            pytest.param(0, id="product_1"),
-            pytest.param(10, id="product_11")
+            pytest.param(TestProducts.BROOCH, id=TestProducts.BROOCH),
+            pytest.param(TestProducts.BRACELET_ONE_SIZE, id=TestProducts.BRACELET_ONE_SIZE)
         ],
         indirect=True
     )
@@ -43,7 +45,7 @@ class TestCart:
     @pytest.mark.smoke
     def test_add_2_product_to_cart(self, opened_catalog_page: CatalogPage, product_page: ProductPage, cart_page: CartPage):
 
-        opened_catalog_page.open_product_card_by_index(index=10)
+        opened_catalog_page.open_product_card_by_articul(TestProducts.BROOCH)
         product_page.check_loaded()
 
         product1 = product_page.add_product_to_cart()
@@ -52,7 +54,7 @@ class TestCart:
         product_page.go_back()
         opened_catalog_page.check_loaded()
 
-        opened_catalog_page.open_product_card_by_index(index=2)
+        opened_catalog_page.open_product_card_by_articul(TestProducts.BRACELET_ONE_SIZE)
         product_page.check_loaded()
 
         product2 = product_page.add_product_to_cart()

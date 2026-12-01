@@ -60,3 +60,13 @@ class ProductListPage(BasePage):
         self.open_product_card_by_index(index)
 
         return index
+
+
+
+    @allure.step('Открытие карточки товара с артикулом "{articul}"')
+    def open_product_card_by_articul(self, articul: str):
+        card_locator = self.cards.filter(has_text=articul)
+
+        expect(card_locator).to_have_count(1, timeout=10000)
+
+        CardCatalogComponent(self.page, card_locator.first).open()

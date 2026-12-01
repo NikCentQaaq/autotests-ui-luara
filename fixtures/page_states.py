@@ -8,6 +8,7 @@ from pages.main_page import MainPage
 from pages.personal_page import PersonalPage
 from pages.product_page import ProductPage
 from pages.search_page import SearchPage
+from tools.data.products import TestProducts
 
 
 @pytest.fixture
@@ -30,8 +31,8 @@ def opened_product(
         opened_catalog_page: CatalogPage,
         product_page: ProductPage
 ):
-    index = getattr(request, "param", 0)
-    opened_catalog_page.open_product_card_by_index(index)
+    articul = getattr(request, "param", 'BS03426N')
+    opened_catalog_page.open_product_card_by_articul(articul)
 
     product_page.check_loaded()
     return product_page
@@ -47,7 +48,11 @@ def cart_one_product(opened_product: ProductPage, cart_page: CartPage):
 
     cart_page.check_loaded()
 
-    return cart_page
+    yield cart_page
+
+    # Очистка корзины в teardown: выполняется даже после падения теста
+    cart_page.open()
+    cart_page.clear_cart()
 
 
 
@@ -101,7 +106,7 @@ def cart_two_product(opened_product: ProductPage, opened_catalog_page: CatalogPa
     opened_product.back_to_catalog_page()
     opened_catalog_page.check_loaded()
 
-    opened_catalog_page.open_product_card_by_index(index=5)
+    opened_catalog_page.open_product_card_by_articul(TestProducts.BRACELET_ONE_SIZE)
     opened_product.check_loaded()
 
     product2 = opened_product.add_product_to_cart()
@@ -111,7 +116,11 @@ def cart_two_product(opened_product: ProductPage, opened_catalog_page: CatalogPa
     cart_page.wait_items_loaded()
     cart_page.check_loaded()
 
-    return cart_page, product1, product2
+    yield cart_page, product1, product2
+
+    # Очистка корзины после теста
+    cart_page.open()
+    cart_page.clear_cart()
 
 
 

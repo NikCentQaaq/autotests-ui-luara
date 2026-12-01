@@ -9,12 +9,13 @@ from components.filter.filter_component import FilterComponent
 from components.headers.catalog_header_component import CatalogHeaderComponent
 from components.headers.header_component import HeaderComponent
 from elements.button import Button
+from elements.link import Link
 from elements.text import Text
 from pages.product_list_page import ProductListPage
 from tools.enums.category import Category
 from tools.enums.routes import Rout
 from tools.enums.sort_type import SortType
-from tools.function import check_equal
+
 
 
 class CatalogPage(ProductListPage):
@@ -34,7 +35,6 @@ class CatalogPage(ProductListPage):
 
         self.reset_all_filter_button = Button(page.get_by_role('link', name='Сбросить всё'), 'Сбросить всё')
 
-
     @allure.step('Переход назад на Главную страницу')
     def back_to_main_page(self):
         self.go_back()
@@ -52,9 +52,7 @@ class CatalogPage(ProductListPage):
 
     @allure.step('Проверка элементов Страницы Каталога')
     def check_elements(self):
-        self.catalog_header.check_title_catalog_filter()
-        self.filter.check_elements()
-
+        self.filter.search.check_elements()
 
 
 

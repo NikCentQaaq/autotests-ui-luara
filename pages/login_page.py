@@ -14,7 +14,7 @@ from tools.enums.routes import Rout
 class LoginPage(BasePage):
 
     ROUTE = Rout.LOGIN
-    URL_PATTERN = re.compile(r"luara-art\.ru/login/?$")
+    URL_PATTERN = re.compile(r"luara-art\.ru/login/?(\?.*)?$")
 
     def __init__(self, page: Page):
         super().__init__(page)
