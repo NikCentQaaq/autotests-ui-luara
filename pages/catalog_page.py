@@ -1,7 +1,7 @@
 import re
 
 import allure
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 from components.catalog.card_catalog_component import CardCatalogComponent
 from components.catalog.filter_catalog.catalog_filter_component import CatalogSelectedFilterComponent
@@ -160,8 +160,8 @@ class CatalogPage(ProductListPage):
         self.check_current_url_expected(pattern)
 
     @allure.step('Проверка количества карточек товаров: {expected_count}')
-    def check_cards_count(self, expected_count: int):
-        check_equal(self.cards.count(), expected_count)
+    def check_cards_count(self, expected_count: int) -> None:
+        expect(self.cards).to_have_count(expected_count)
 
 
     @allure.step('Сбросить фильтры')

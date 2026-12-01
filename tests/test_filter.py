@@ -169,7 +169,7 @@ class TestFilterCatalog:
         opened_catalog_page.check_names_contain_text(text_value)
 
 
-    @allure.story(AllureStory.METALL_FILTER)
+    @allure.story(AllureStory.CATEGORY_FILTER)
     @allure.title("Фильтрация по категории изделий")
     @pytest.mark.parametrize("category", [
         pytest.param(Category.RINGS,  id='rings', marks=pytest.mark.smoke),
@@ -201,7 +201,7 @@ class TestFilterCatalog:
         pytest.param(10000, 100000, id='10k-100k'),
         pytest.param(20000, 200000, id='20k-200k')])
     @pytest.mark.xfail(reason="BUG: Фильтр цены работает некорректно для некоторых комбинаций фильтров")
-    def test_combined_filters(self, metall, category,min_price, max_price, metall_text, category_text, opened_catalog_page: CatalogPage):
+    def test_combined_filters(self, metall, category,min_price, max_price, metall_text, opened_catalog_page: CatalogPage):
 
         opened_catalog_page.filter.select_metall(metall)
         opened_catalog_page.filter.select_category(category)
@@ -216,7 +216,7 @@ class TestFilterCatalog:
 
 
         opened_catalog_page.check_names_contain_text(metall_text)
-        opened_catalog_page.check_names_contain_text(category_text)
+        opened_catalog_page.check_names_contain_text(category.text_name)
         opened_catalog_page.check_range_prices(min_price, max_price)
 
 

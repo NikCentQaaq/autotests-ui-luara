@@ -22,7 +22,8 @@ class LoginPage(BasePage):
         self.description = Text(page.get_by_text('Введите логин и пароль — откроются заказы и бонусы.'), 'Введите логин и пароль — откроются заказы и бонусы.')
 
         self.input_login = Input(page.get_by_role('textbox', name='Логин'), 'Логин')
-        self.input_password = Input(page.get_by_role('textbox', name='Пароль'), 'Пароль')
+        # включать маску Парроля для allure-отчета
+        self.input_password = Input(page.get_by_role('textbox', name='Пароль'), 'Пароль', mask=True)
         self.login_button = Button(page.get_by_role('button', name='Войти'), 'Войти')
 
         self.alert = Text(page.get_by_role("alert"),"Неверный логин или пароль.")

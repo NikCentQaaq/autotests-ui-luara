@@ -35,7 +35,7 @@ class TestLogin:
     @pytest.mark.negative
     @pytest.mark.parametrize('login, password', [
         pytest.param(settings.test_user.login, '12345678', id='wrong password'),
-        pytest.param('12345678', settings.test_user.password, id='wrong login and password')])
+        pytest.param('12345678', 'password', id='wrong login and password')])
     def test_invalid_authorization(self, login, password, opened_login_page: LoginPage):
 
         opened_login_page.fill_login_form(login=login, password=password)
@@ -51,7 +51,7 @@ class TestLogin:
     @pytest.mark.negative
     @pytest.mark.parametrize('login, password', [
         pytest.param(settings.test_user.login, '', id='empty password'),
-        pytest.param('', settings.test_user.password, id='empty login'),
+        pytest.param('', 'password', id='empty login'),
         pytest.param('', '', id='empty login and password')])
     def  test_authorization_with_empty_fields(self, login, password, opened_login_page: LoginPage):
         opened_login_page.fill_login_form(login=login, password=password)

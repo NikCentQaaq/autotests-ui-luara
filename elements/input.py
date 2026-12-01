@@ -7,6 +7,13 @@ from tools.logger import get_logger
 logger = get_logger('INPUT')
 
 class Input(BaseElement):
+    def __init__(self, locator: Locator, name: str, mask: bool = False):
+        super().__init__(locator, name)
+        self.mask = mask
+
+    """ Маскировать ввод пароля в allure-отчете"""
+    def _shown(self, value) -> str:
+        return '***' if self.mask else str(value)
 
 
     def get_value(self) -> str:

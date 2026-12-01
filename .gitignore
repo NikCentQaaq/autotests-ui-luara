@@ -9,3 +9,7 @@ allure-report
 videos
 tracing
 .DS_Store
+
+browser-state.json
+.env
+

@@ -92,7 +92,7 @@ class ProductPage(BasePage):
     @allure.step("Добавление товара в корзину")
     def add_to_cart(self):
         self.click_add_button()
-        time.sleep(3)
+        self.check_popup_success_add()
 
 
 

@@ -34,6 +34,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           playwright install --with-deps chromium
+          
+          
+          
+
+      - name: Create .env
+        env:
+          TEST_LOGIN: ${{ secrets.TEST_USER_LOGIN }}
+          TEST_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+        run: |
+          {
+            echo "BASE_URL='https://luara-art.ru'"
+            echo "HEADLESS=true"
+            echo 'BROWSERS=["chromium"]'
+            echo "VIDEOS_DIR='./videos'"
+            echo "TRACING_DIR='./tracing'"
+            echo "ALLURE_RESULTS_DIR=./allure-results"
+            echo "BROWSER_STATE_FILE='./browser-state.json'"
+            echo "TEST_USER.LOGIN='$TEST_LOGIN'"
+            echo "TEST_USER.PASSWORD='$TEST_PASSWORD'"
+          } > .env
+
+
+
 
       - name: Run Playwright tests
         run: |

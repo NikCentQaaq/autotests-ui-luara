@@ -90,7 +90,11 @@ class BaseElement:
 
     @allure.step("Проверка существования элемента по локатору")
     def exists(self, nth: int = 0) -> bool:
-        return self.get_locator(nth).count() > 0
+        try:
+            expect(self.get_locator(nth)).to_be_visible(timeout=3000)
+            return True
+        except AssertionError:
+            return False
 
 
 
