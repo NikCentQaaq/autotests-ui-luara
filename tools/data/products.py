@@ -11,5 +11,5 @@ class TestProducts(StrEnum):
     __test__ = False
 
     BRACELET_ONE_SIZE = "B029214"
-    EARINGS = 'E00630'
+    NECKLES = 'BS03329N'
 
