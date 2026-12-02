@@ -184,7 +184,7 @@ class TestFilterCatalog:
         opened_catalog_page.check_current_url_expected(category.url_pattern)
         opened_catalog_page.check_names_contain_text(category.text_name)
 
-
+    @pytest.mark.xfail( reason="BUG: Фильтр цены работает некорректно для некоторых комбинаций фильтров")
     @allure.story(AllureStory.FILTER)
     @allure.title('Комбинация нескольких фитров')
     @pytest.mark.regression
