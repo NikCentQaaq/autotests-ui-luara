@@ -1,0 +1,93 @@
+INFO     BasePage:base_page.py:31 Открытие URL "https://luara-art.ru/catalog"
+INFO     BasePage:base_page.py:59 Проверка соответствует ли текущий URL catalog
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Ювелирные украшения" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Ювелирные украшения" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Ювелирные украшения" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:64 Проверка, что Text "Ювелирные украшения" имеет текст "Ювелирные украшения"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Блок Фильтр" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что BaseElement "Блок Фильтр" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Сортировка" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Select "Сортировка" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название украшения" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:40 Клик Link "Название украшения"
+INFO     BasePage:base_page.py:59 Проверка соответствует ли текущий URL product
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Изображение" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Image "Изображение" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Название" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Цена" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Button "Добавить в корзину" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:76 Проверка, что Button "Добавить в корзину" содержит текст "Добавить в корзину"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Серебряное колье с агатом, перламутром и фианитами"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Арт: BS03329N"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Арт: BS03329N"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "19 990 ₽"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Button "Добавить в корзину" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BUTTON:button.py:17 Проверка, что Button "Добавить в корзину" активен
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:40 Клик Button "Добавить в корзину"
+INFO     BasePage:base_page.py:118 Переход назад
+INFO     BasePage:base_page.py:59 Проверка соответствует ли текущий URL catalog
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Найти в фильтрах" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Input "Найти в фильтрах" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название украшения" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:40 Клик Link "Название украшения"
+INFO     BasePage:base_page.py:59 Проверка соответствует ли текущий URL product
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Изображение" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Image "Изображение" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Название" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Цена" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Button "Добавить в корзину" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:76 Проверка, что Button "Добавить в корзину" содержит текст "Добавить в корзину"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Серебряный теннисный браслет с фианитами"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Арт: B029214"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Арт: B029214"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "19 990 ₽"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Button "Добавить в корзину" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BUTTON:button.py:17 Проверка, что Button "Добавить в корзину" активен
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Добавить в корзину" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:40 Клик Button "Добавить в корзину"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Корзина" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:40 Клик Link "Корзина"
+INFO     BasePage:base_page.py:59 Проверка соответствует ли текущий URL personal/cart
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Корзина" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:52 Проверка, что Text "Корзина" виден
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Корзина" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:76 Проверка, что Text "Корзина" содержит текст "Корзина"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:76 Проверка, что Link "Название" содержит текст "Серебряное колье с агатом, перламутром и фианитами"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Артикул: BS03329N"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "19 990 ₽"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Размер" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Размер" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Размер: 45-50"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Название" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:76 Проверка, что Link "Название" содержит текст "Серебряный теннисный браслет с фианитами"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Артикул" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Артикул: B029214"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Цена" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "19 990 ₽"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Размер" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:28 Получение локатора элемента "Размер" с индексом "0"
+INFO     BASE_ELEMENT:base_element.py:87 Получен текст "Размер: 16"
